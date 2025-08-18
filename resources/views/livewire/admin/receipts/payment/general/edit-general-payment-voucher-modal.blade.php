@@ -55,18 +55,18 @@
 
                                 <div class="col-md-6">
                                     <label class="form-label">طريقة الدفع</label>
-                                    <select class="form-select shadow-sm" wire:model.live="payment_method">
-                                        <option value="">الكل</option>
-                                        <option value="cash">نقدًا</option>
-                                        <option value="cheque">شيك</option>
+                                    <select class="form-select" wire:model.lazy="payment_method">
+                                        <option value="">اختر...</option>
+                                        <option value="cash">نقداً</option>
                                         <option value="bank_transfer">تحويل بنكي</option>
+                                        <option value="cheque">شيك</option>
                                     </select>
                                     @error('payment_method')
                                         <small class="text-danger">{{ $message }}</small>
                                     @enderror
                                 </div>
 
-                                @if (in_array($payment_method, ['تحويل بنكي', 'شيك']))
+                                @if (in_array($payment_method, ['bank_transfer', 'cheque']))
                                     <div class="col-md-6">
                                         <label class="form-label">اسم البنك</label>
                                         <input type="text" class="form-control" wire:model.defer="bank_name">
@@ -76,7 +76,7 @@
                                     </div>
                                 @endif
 
-                                @if ($payment_method === 'شيك')
+                                @if ($payment_method === 'cheque')
                                     <div class="col-md-6">
                                         <label class="form-label">رقم الشيك</label>
                                         <input type="text" class="form-control" wire:model.defer="cheque_number">
@@ -85,6 +85,7 @@
                                         @enderror
                                     </div>
                                 @endif
+
 
                                 <div class="col-md-12">
                                     <label class="form-label">دفع إلى</label>
