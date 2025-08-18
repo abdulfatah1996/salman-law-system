@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up()
+    {
+        Schema::create('general_payment_vouchers', function (Blueprint $table) {
+            $table->id();
+            $table->string('payment_number')->unique();
+            $table->date('payment_date');
+            $table->string('to');                         // الجهة المستفيدة
+            $table->decimal('amount', 10, 2);
+            $table->enum('payment_method', ['cash', 'cheque', 'bank_transfer'])->nullable(); // طريقة الدفع
+            $table->string('bank_name')->nullable();      // إن وُجد
+            $table->string('cheque_number')->nullable();  // إن وُجد
+            $table->text('description')->nullable();      // مقابل كذا
+            $table->timestamps();
+        });
+    }
+
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('general_payment_vouchers');
+    }
+};
