@@ -23,13 +23,13 @@ class DatabaseSeeder extends Seeder
             'status' => true,
         ]);
 
-        // $this->call(LegalCasesSeeder::class);
-        // $this->call(ReceiptVouchersSeeder::class);
-        // $this->call(GeneralReceiptVouchersSeeder::class);
-        // $this->call(PaymentVouchersSeeder::class);
-        // $this->call(GeneralPaymentVouchersSeeder::class);
-        // $this->call(PriceOffersSeeder::class);
-        // $this->call(AlarmsSeeder::class);
-        // $this->call(InvoicesSeeder::class);
+        $this->call(LegalCasesSeeder::class);
+        $this->call(ReceiptVouchersSeeder::class);
+        $this->call(GeneralReceiptVouchersSeeder::class);
+        $this->call(PaymentVouchersSeeder::class);
+        $this->call(GeneralPaymentVouchersSeeder::class);
+        $this->call(PriceOffersSeeder::class);
+        $this->call(AlarmsSeeder::class);
+        $this->call(InvoicesSeeder::class);
     }
 }
