@@ -50,10 +50,11 @@
 - Node.js **18+** & NPM
 - MySQL / MariaDB
 - Git
-
+````
 ---
 
 ### 1) Clone the repository
+
 ```bash
 git clone git@github.com:abdulfatah1996/salman-law-system.git
 cd salman-law-system
